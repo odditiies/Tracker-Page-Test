@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloxPing — Live Roblox Admin & Item Drop Tracker</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Top Navigation & VIP Status -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <strong>BloxPing</strong>
+      <span class="badge-beta">STAGING TEST</span>
+    </div>
+    <nav class="top-actions">
+      <span id="vipBadge" class="vip-badge hidden">⚡ FAST PASS ACTIVE</span>
+      <button id="openKofiBtn" class="btn btn-kofi" type="button">☕ Ko-fi VIP (Ad-Free + Instant)</button>
+      <a href="https://discord.com" target="_blank" rel="noopener" class="btn btn-discord">Join Discord</a>
+    </nav>
+  </header>
+
+  <!-- Sponsor Banner Slot -->
+  <section class="sponsor-bar" aria-label="Sponsored Placement">
+    <span class="sponsor-tag">SPONSORED</span>
+    <span id="sponsorText">Your Game or UGC Drop Here — Reach active Roblox item hunters ($20/wk).</span>
+    <a href="#sponsor-info" id="sponsorLink" class="sponsor-cta">Advertise →</a>
+  </section>
+
+  <!-- Main 3-Column Layout (Left Ad Rail | Tracker Center | Right Ad Rail) -->
+  <div class="page-grid">
+    <!-- Left Desktop Sidebar Banner (160x600) -->
+    <aside class="ad-rail" id="leftAdRail" aria-label="Advertisement">
+      <div class="ad-box-rail">
+        <small>AD SLOT (160×600)</small>
+        <p>Desktop Sidebar Banner</p>
+      </div>
+    </aside>
+
+    <!-- Main Tracker Column -->
+    <main class="tracker-main">
+      <!-- Live Admin Status Card -->
+      <section class="card status-card" id="statusCard">
+        <div class="status-header">
+          <span id="statusPill" class="pill pill-idle">● SCANNING SERVERS</span>
+          <span id="lastUpdated" class="muted">Updated just now</span>
+        </div>
+
+        <h1 id="adminHeadline">No Admin Currently In-Game</h1>
+        <p id="adminSubtext" class="muted">
+          Monitoring Roblox event games every 3 seconds. Keep this tab open or join Discord for push pings.
+        </p>
+
+        <!-- Action Area: 10s Countdown vs Instant Join -->
+        <div class="action-box">
+          <button id="joinBtn" class="btn btn-primary btn-large" disabled>
+            Waiting for Admin Sighting...
+          </button>
+
+          <div id="unlockPrompt" class="unlock-box">
+            <p class="unlock-title">⏱️ Free tier has a <strong>10-second delay</strong> when an admin joins.</p>
+            <div class="unlock-buttons">
+              <button id="watchAdUnlockBtn" class="btn btn-secondary" type="button">
+                ▶ Watch 1-Min Ad (Unlock Fast Pass Free)
+              </button>
+              <button id="kofiUnlockBtn" class="btn btn-kofi-outline" type="button">
+                ☕ Support on Ko-fi (Instant + No Ads)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Staging Test Controls (Remove before final public launch) -->
+      <section class="card test-controls">
+        <div class="test-header">
+          <strong>🧪 Pre-Launch Staging Controls</strong>
+          <span class="muted">Use these buttons to test states before connecting your real bot API</span>
+        </div>
+        <div class="test-buttons">
+          <button id="simAdminJoinBtn" class="btn btn-small" type="button">Simulate Admin Join</button>
+          <button id="simAdminLeaveBtn" class="btn btn-small" type="button">Simulate Admin Leave</button>
+          <button id="resetPerksBtn" class="btn btn-small btn-danger" type="button">Reset Fast Pass / VIP</button>
+        </div>
+      </section>
+
+      <!-- Recent Sightings Log (Helps AdSense approval & SEO) -->
+      <section class="card">
+        <h2>Recent Admin Sightings</h2>
+        <div class="table-wrap">
+          <table class="log-table">
+            <thead>
+              <tr>
+                <th>Admin</th>
+                <th>Event Game</th>
+                <th>Item / Activity</th>
+                <th>Detected</th>
+              </tr>
+            </thead>
+            <tbody id="sightingsBody">
+              <tr>
+                <td><strong>Builderman</strong></td>
+                <td>The Classic Hub</td>
+                <td>Launched Launcher Item</td>
+                <td class="muted">2h ago</td>
+              </tr>
+              <tr>
+                <td><strong>stickmasterluke</strong></td>
+                <td>Natural Disaster Event</td>
+                <td>Admin Badge Drop</td>
+                <td class="muted">Yesterday</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- How It Works / FAQ Section (Adds original content for AdSense review) -->
+      <section class="card info-section" id="sponsor-info">
+        <h2>About BloxPing & Sponsorships</h2>
+        <p class="muted">
+          BloxPing monitors official Roblox event places and developer presence in real time so players can join live item drops fast.
+        </p>
+        <p class="muted">
+          <strong>Want to sponsor the top banner or Discord alerts?</strong> Contact us in our Discord server with your Roblox game or UGC link.
+        </p>
+      </section>
+
+      <footer class="footer">
+        <span>Not affiliated with Roblox Corporation.</span>
+        <a href="./privacy.html">Privacy Policy & Terms</a>
+      </footer>
+    </main>
+
+    <!-- Right Desktop Sidebar Banner (160x600) -->
+    <aside class="ad-rail" id="rightAdRail" aria-label="Advertisement">
+      <div class="ad-box-rail">
+        <small>AD SLOT (160×600)</small>
+        <p>Desktop Sidebar Banner</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Bottom Sticky Anchor Ad (320x50) -->
+  <div class="mobile-anchor-ad" id="mobileAnchorAd" aria-label="Mobile Advertisement">
+    <small>MOBILE ANCHOR AD (320×50)</small>
+  </div>
+
+  <!-- Rewarded Ad / Ko-fi Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modalTitle">Unlock Fast Pass</h3>
+      <p id="modalBody" class="muted">Complete the step below to remove the 10-second join timer.</p>
+      <div id="modalProgressArea" class="modal-progress hidden">
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        <p id="progressText" class="muted">Simulating rewarded ad: 5s remaining...</p>
+      </div>
+      <div class="modal-actions">
+        <a id="kofiExternalLink" href="https://ko-fi.com" target="_blank" rel="noopener" class="btn btn-kofi hidden">
+          Open Ko-fi Page
+        </a>
+        <button id="simulateKofiSuccessBtn" class="btn btn-primary hidden" type="button">
+          Simulate Ko-fi VIP Verified
+        </button>
+        <button id="closeModalBtn" class="btn btn-small" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
