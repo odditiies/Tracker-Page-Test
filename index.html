@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>BloxPing — Live Roblox Admin & Item Drop Tracker</title>
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=2" />
 </head>
 <body>
   <!-- Top Navigation & VIP Status -->
@@ -12,29 +12,29 @@
     <div class="brand">
       <span class="pulse-dot"></span>
       <strong>BloxPing</strong>
-      <span class="badge-beta">STAGING TEST</span>
+      <span class="badge-beta">STAGING</span>
     </div>
     <nav class="top-actions">
       <span id="vipBadge" class="vip-badge hidden">⚡ FAST PASS ACTIVE</span>
-      <button id="openKofiBtn" class="btn btn-kofi" type="button">☕ Ko-fi VIP (Ad-Free + Instant)</button>
-      <a href="https://discord.com" target="_blank" rel="noopener" class="btn btn-discord">Join Discord</a>
+      <button id="openKofiBtn" class="btn btn-kofi" type="button">☕ Ko-fi VIP</button>
+      <a href="https://discord.com" target="_blank" rel="noopener" class="btn btn-discord">Discord</a>
     </nav>
   </header>
 
-  <!-- Sponsor Banner Slot -->
-  <section class="sponsor-bar" aria-label="Sponsored Placement">
-    <span class="sponsor-tag">SPONSORED</span>
-    <span id="sponsorText">Your Game or UGC Drop Here — Reach active Roblox item hunters ($20/wk).</span>
-    <a href="#sponsor-info" id="sponsorLink" class="sponsor-cta">Advertise →</a>
+  <!-- Promo / Sponsor Bar -->
+  <section class="promo-bar" aria-label="Featured Partner">
+    <span class="promo-tag">FEATURED</span>
+    <span id="promoText">Your Game or UGC Drop Here — Reach active Roblox item hunters ($20/wk).</span>
+    <a href="#partner-info" class="promo-cta">Advertise →</a>
   </section>
 
-  <!-- Main 3-Column Layout (Left Ad Rail | Tracker Center | Right Ad Rail) -->
+  <!-- Main 3-Column Layout -->
   <div class="page-grid">
-    <!-- Left Desktop Sidebar Banner (160x600) -->
-    <aside class="ad-rail" id="leftAdRail" aria-label="Advertisement">
-      <div class="ad-box-rail">
-        <small>AD SLOT (160×600)</small>
-        <p>Desktop Sidebar Banner</p>
+    <!-- Left Desktop Rail (160x600) -->
+    <aside class="side-rail" id="leftRail">
+      <div class="side-slot">
+        <small>SLOT (160×600)</small>
+        <p>Left Desktop Banner</p>
       </div>
     </aside>
 
@@ -52,7 +52,7 @@
           Monitoring Roblox event games every 3 seconds. Keep this tab open or join Discord for push pings.
         </p>
 
-        <!-- Action Area: 10s Countdown vs Instant Join -->
+        <!-- Action Area -->
         <div class="action-box">
           <button id="joinBtn" class="btn btn-primary btn-large" disabled>
             Waiting for Admin Sighting...
@@ -72,11 +72,11 @@
         </div>
       </section>
 
-      <!-- Staging Test Controls (Remove before final public launch) -->
+      <!-- Staging Test Controls -->
       <section class="card test-controls">
         <div class="test-header">
           <strong>🧪 Pre-Launch Staging Controls</strong>
-          <span class="muted">Use these buttons to test states before connecting your real bot API</span>
+          <span class="muted">Simulate states before connecting your real bot API</span>
         </div>
         <div class="test-buttons">
           <button id="simAdminJoinBtn" class="btn btn-small" type="button">Simulate Admin Join</button>
@@ -85,7 +85,7 @@
         </div>
       </section>
 
-      <!-- Recent Sightings Log (Helps AdSense approval & SEO) -->
+      <!-- Recent Sightings Log -->
       <section class="card">
         <h2>Recent Admin Sightings</h2>
         <div class="table-wrap">
@@ -94,8 +94,8 @@
               <tr>
                 <th>Admin</th>
                 <th>Event Game</th>
-                <th>Item / Activity</th>
-                <th>Detected</th>
+                <th>Activity</th>
+                <th>Time</th>
               </tr>
             </thead>
             <tbody id="sightingsBody">
@@ -116,13 +116,13 @@
         </div>
       </section>
 
-      <!-- How It Works / FAQ Section (Adds original content for AdSense review) -->
-      <section class="card info-section" id="sponsor-info">
+      <!-- About & Partner Info -->
+      <section class="card info-section" id="partner-info">
         <h2>About BloxPing & Sponsorships</h2>
         <p class="muted">
           BloxPing monitors official Roblox event places and developer presence in real time so players can join live item drops fast.
         </p>
-        <p class="muted">
+        <p class="muted" style="margin-top: 0.5rem;">
           <strong>Want to sponsor the top banner or Discord alerts?</strong> Contact us in our Discord server with your Roblox game or UGC link.
         </p>
       </section>
@@ -133,18 +133,18 @@
       </footer>
     </main>
 
-    <!-- Right Desktop Sidebar Banner (160x600) -->
-    <aside class="ad-rail" id="rightAdRail" aria-label="Advertisement">
-      <div class="ad-box-rail">
-        <small>AD SLOT (160×600)</small>
-        <p>Desktop Sidebar Banner</p>
+    <!-- Right Desktop Rail (160x600) -->
+    <aside class="side-rail" id="rightRail">
+      <div class="side-slot">
+        <small>SLOT (160×600)</small>
+        <p>Right Desktop Banner</p>
       </div>
     </aside>
   </div>
 
-  <!-- Mobile Bottom Sticky Anchor Ad (320x50) -->
-  <div class="mobile-anchor-ad" id="mobileAnchorAd" aria-label="Mobile Advertisement">
-    <small>MOBILE ANCHOR AD (320×50)</small>
+  <!-- Mobile Bottom Sticky Banner (320x50) -->
+  <div class="mobile-bottom-bar" id="mobileBottomBar">
+    <small>MOBILE BANNER SLOT (320×50)</small>
   </div>
 
   <!-- Rewarded Ad / Ko-fi Modal -->
@@ -168,6 +168,6 @@
     </div>
   </div>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>
