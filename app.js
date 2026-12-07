@@ -46,9 +46,9 @@ const adminSubtext = document.getElementById("adminSubtext");
 const joinBtn = document.getElementById("joinBtn");
 const unlockPrompt = document.getElementById("unlockPrompt");
 const vipBadge = document.getElementById("vipBadge");
-const leftAdRail = document.getElementById("leftAdRail");
-const rightAdRail = document.getElementById("rightAdRail");
-const mobileAnchorAd = document.getElementById("mobileAnchorAd");
+const leftAdRail = document.getElementById("leftRail");
+const rightAdRail = document.getElementById("rightRail");
+const mobileAnchorAd = document.getElementById("mobileBottomBar");
 
 // Modal elements
 const modalBackdrop = document.getElementById("modalBackdrop");
