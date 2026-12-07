@@ -121,12 +121,33 @@ a {
 /* 3-Column Grid with Sticky Sidebar Ads */
 .page-grid {
   display: grid;
-  grid-template-columns: 180px minmax(0, 760px) 180px;
-  justify-content: center;
-  gap: 1.25rem;
-  max-width: 1200px;
+  grid-template-columns: 160px 1fr 160px;
+  gap: 1.5rem;
+  max-width: 1140px;
+  width: 100%;
   margin: 1.5rem auto;
   padding: 0 1rem;
+}
+
+.side-rail {
+  position: sticky;
+  top: 1rem;
+  width: 160px;
+}
+
+.side-slot {
+  width: 160px;
+  height: 600px;
+  background: #111622;
+  border: 1px dashed #334155;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--muted);
+  padding: 0.5rem;
 }
 
 .ad-rail {
